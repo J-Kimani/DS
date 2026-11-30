@@ -1531,4 +1531,58 @@ SQL SERVER vs MYSQL:
 
 ================================================================================
 */
+/*
+MySQL can't return a table from a function, so this can't be replicated as-is.
+The closest working version is a stored procedure that returns the top 10 rows.
+
+The original SQL Server code is also incomplete: SELECT TOP 10 has no column
+list and no ORDER BY, so it wouldn't run in SQL Server either.
+
+Your Student table has no customer data, so this uses students and their marks.
+*/
+/*
+CREATE FUNCTION TopTenCustomer ()
+RETURNS TABLE
+AS
+
+RETURN
+
+(
+SELECT TOP 10
+FROM employee
+)
+*/
+
+
+use sql_learn;
+
+DROP PROCEDURE IF EXISTS TopTenStudents;
+
+DELIMITER //
+
+CREATE PROCEDURE TopTenStudents()
+BEGIN 
+	SELECT StudentID, Fname, LName, Marks
+    FROM Student
+    ORDER BY Marks DESC
+    LIMIT 10;
+END //
+
+DELIMITER ;
+
+CALL TopTenStudents();
+
+/*
+ALter FUNCTION TopTenCustomer (@empid INT)
+RETURNS TABLE
+AS
+RETURN(
+SELECT TOP 5
+FROM employee
+Where emp_id > @empid
+)
+Select * from dbo. TopTenCustomer(1003)
+
+*/
+
 
