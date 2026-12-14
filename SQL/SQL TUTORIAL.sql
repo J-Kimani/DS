@@ -1584,5 +1584,25 @@ Where emp_id > @empid
 Select * from dbo. TopTenCustomer(1003)
 
 */
+-- MySQL can't return a table from a function, so this becomes a stored procedure.
+use sql_learn;
+DROP PROCEDURE IF EXISTS TopFiveAfterStudent;
+
+DELIMITER //
+
+CREATE PROCEDURE TopFiveAfterStudent(IN pStudentID INT)
+BEGIN
+	SELECT StudentID, Fname, Lname, Marks
+    FROM Student
+    WHERE StudentID > pStudentID
+    ORDER BY StudentID
+    LIMIT 5;
+END //
+
+DELIMITER ;
+
+CALL TopFiveAfterStudent(3);
+
+
 
 
